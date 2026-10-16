@@ -14,6 +14,7 @@ using namespace std;
 
 typedef __gnu_pbds::tree<int, __gnu_pbds::null_type, std::less<int>, __gnu_pbds::rb_tree_tag, __gnu_pbds::tree_order_statistics_node_update> ordered_set;
 
+using str = string;
 
 using ll  = long long;
 using ull = unsigned long long;
@@ -45,7 +46,6 @@ using vstr = vector<str>;
 #define repp(i, a, b, c) for (ll i = (a); i < (b); i+=c)
 #define repn(i, a, b, c) for (ll i = (a); i > (b); i-=c)
 
-using str = string;
 #include <bit> // Required for bit operations
 
 #define NO cout << ("No"); return;
@@ -149,7 +149,7 @@ ll min(vll v){
 
 
 void solve(){
-    ll m,n,k,x,inp = 0;
+    ll m = 0,n = 0,k = 0,x = 0,inp = 0;
     bool b;
     str s;
     in(n);

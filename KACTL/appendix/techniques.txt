@@ -1,0 +1,996 @@
+PROBLEM IDEAS
+==============
+
+Use this as a checklist when stuck. The goal is to recognize structures and
+transformations, not to memorize complete solutions.
+
+GENERAL
+-------
+1. Write down:
+   - N, M, Q
+   - value ranges
+   - time limit / memory limit
+   - number of test cases
+   - whether values are static or changing
+   - whether order matters
+   - whether the answer is a count, minimum, maximum, feasibility, or construction
+
+2. Estimate the required complexity before choosing an algorithm:
+   N <= 10       brute force / permutations
+   N <= 20       2^N / bitmask DP
+   N <= 40       meet in the middle
+   N <= 100      O(N^3) may fit
+   N <= 5000     O(N^2) may fit
+   N <= 1e5      O(N log N) usually
+   N <= 1e6      O(N) / small O(N log N)
+   N >= 1e8      O(1) / O(log N) / formula
+
+3. Try the smallest cases by hand.
+4. Try all equal values, sorted/reversed values, duplicates, extremes,
+   empty cases, and N=1/2.
+5. Ask what information the answer actually depends on.
+6. Look for monotonicity, symmetry, invariants, or a conserved quantity.
+7. If the idea is unclear, write a brute force solution for tiny N and
+   compare it against candidate observations.
+
+
+CONSTRAINTS -> ALGORITHM
+------------------------
+N <= 10
+    permutations, subsets, brute force, backtracking
+
+N <= 20
+    bitmask DP, subset enumeration
+
+N <= 40
+    meet in the middle
+
+N <= 100
+    O(N^3), Floyd-Warshall, small-state DP
+
+N <= 5000
+    O(N^2), DP over pairs
+
+N <= 1e5
+    sorting, binary search, Fenwick, segment tree, graph algorithms
+
+Q,N <= 1e5
+    preprocess + O(log N) queries, or offline processing / Mo's algorithm
+
+
+BINARY SEARCH / BINARY SEARCH ON ANSWER
+----------------------------------------
+Use when:
+    - the answer is an integer in an ordered range
+    - you can write "is answer <= X possible?"
+    - feasibility is monotone in X
+
+Common wording:
+    minimize the maximum
+    maximize the minimum
+    minimum possible time
+    minimum capacity
+    largest possible value
+    smallest X such that...
+
+Checklist:
+    1. Define check(X).
+    2. Prove check(X) is monotone.
+    3. Find safe low/high bounds.
+    4. Decide whether the predicate is true for the lower or upper side.
+
+If check(X) involves greedily constructing something, ask whether choosing
+the earliest/cheapest/largest available option can be proved safe.
+
+
+GREEDY
+------
+Try greedy when:
+    - choices can be sorted into a natural order
+    - taking one choice never makes a later optimal choice impossible
+    - there is an exchange argument
+    - the problem asks for a maximum/minimum number of compatible objects
+
+Intervals:
+    maximum number of non-overlapping intervals
+        -> sort by END, take earliest finishing interval
+
+    cover a target interval
+        -> sort by START, repeatedly take the interval reaching farthest
+
+Scheduling:
+    ask whether jobs should be sorted by deadline, duration, finish time,
+    ratio, or another natural key.
+
+If a greedy rule feels obvious, try to construct a counterexample before coding.
+
+
+TWO POINTERS / SLIDING WINDOW
+-----------------------------
+Try when:
+    - the array is ordered or can be sorted
+    - the window has a monotone property
+    - expanding the window can only increase/decrease some quantity
+    - you need longest/shortest subarray satisfying a condition
+
+Typical:
+    longest subarray with sum <= X
+    shortest subarray with sum >= X
+    at most K distinct values
+    maintain a maximum/minimum over a moving window
+
+WARNING:
+    ordinary two pointers often fails when negative values destroy monotonicity.
+
+
+PREFIX SUMS / DIFFERENCE ARRAYS
+-------------------------------
+Static range sum:
+    prefix[i+1] = prefix[i] + a[i]
+
+Many range additions, only final values needed:
+    difference array
+
+2D static rectangle sums:
+    2D prefix sum
+
+If every query asks about a contiguous interval and the array is static,
+ask about prefix sums before anything more complicated.
+
+
+SORTING / ORDERING
+------------------
+If only relative order matters:
+    coordinate compression
+
+If a problem compares pairs / neighboring elements:
+    sort and examine adjacent relationships
+
+If the problem is invariant under permutation:
+    sorting may remove irrelevant structure.
+
+Ask:
+    "What becomes obvious after sorting?"
+
+
+COORDINATE COMPRESSION
+----------------------
+Use when:
+    - values are huge
+    - only comparisons/order matter
+    - there are at most O(N) distinct relevant values
+
+Do NOT use blindly when actual coordinate distances matter.
+
+If actual gaps matter:
+    consider storing the original coordinates or using compressed
+    intervals with their lengths.
+
+
+GRAPH RECOGNITION
+-----------------
+"Can I get from A to B?"
+    -> graph reachability / DFS / BFS
+
+"Minimum number of moves / edges?"
+    -> BFS if unweighted
+
+"Edges have weights 0 or 1?"
+    -> 0-1 BFS
+
+"Shortest path, all weights >= 0?"
+    -> Dijkstra
+
+"Negative edge weights?"
+    -> Bellman-Ford
+
+"All-pairs shortest paths, N small?"
+    -> Floyd-Warshall
+
+"Which things belong to the same group?"
+    -> DSU
+
+"Connect everything as cheaply as possible?"
+    -> MST / Kruskal
+
+"Dependencies / prerequisites / ordering?"
+    -> topological sort
+
+"Mutually reachable / strongly connected?"
+    -> SCC
+
+"Removing one edge can disconnect the graph?"
+    -> bridge / biconnected components
+
+"Removing one vertex can disconnect the graph?"
+    -> articulation point / biconnected components
+
+"Pair objects on the left with objects on the right?"
+    -> bipartite matching
+
+"Capacities / disjoint paths / flow through edges?"
+    -> max flow / Dinic
+
+"Minimum cut?"
+    -> max flow / min cut
+
+"Assignment with costs?"
+    -> matching / min-cost flow
+
+
+GRAPH MODELING
+--------------
+If the problem does not explicitly give a graph, ask:
+
+    What are the STATES?
+    What are the TRANSITIONS?
+    What is the COST?
+
+Common vertices:
+    positions
+    array indices
+    grid cells
+    strings / prefixes
+    subsets
+    configurations
+    remainders modulo M
+
+Common edges:
+    legal moves
+    transitions
+    dependencies
+    possible transformations
+
+A state graph can be much smaller than the apparent problem space if
+equivalent states can be merged.
+
+
+TREES
+-----
+Tree + path queries:
+    LCA / HLD
+
+Tree + ancestor / kth ancestor:
+    binary lifting
+
+Tree + subtree query:
+    Euler tour / subtree interval
+
+Tree + path updates or path queries:
+    HLD
+
+Tree + "find a central vertex":
+    centroid
+
+Tree + repeatedly solve around a balanced separator:
+    centroid decomposition
+
+Tree DP:
+    root the tree
+    process children before parents
+
+If the graph has N vertices and N-1 edges and is connected:
+    think TREE immediately.
+
+
+DYNAMIC PROGRAMMING
+-------------------
+Before writing dp[i][j], ask:
+    "What exactly does this state mean?"
+
+A good state should contain everything needed to determine future choices.
+
+Common shapes:
+    dp[i]                  prefix / position
+    dp[i][j]               two positions / intervals
+    dp[mask]                subset
+    dp[node][state]         tree DP
+    dp[i][k]                number of groups / operations
+
+If the same subproblem occurs repeatedly:
+    memoization / DP
+
+If choices are independent binary include/exclude:
+    knapsack / subset DP
+
+If N <= 20 and the state is a subset:
+    bitmask DP
+
+If transitions are over subsets:
+    SOS DP
+
+If the problem is on a DAG:
+    process vertices in topological order and DP.
+
+
+DP OPTIMIZATION
+---------------
+"Maximize/minimize over a split point":
+    look for monotonicity in the optimal split
+    -> divide-and-conquer DP optimization / Knuth optimization
+
+"Answer depends on a small previous window":
+    rolling DP / deque optimization
+
+"Subset sum with small total weight":
+    knapsack DP over weight
+
+"Few items but huge weights":
+    meet in the middle may work
+
+"Maximum/minimum answer with a feasibility condition":
+    binary search on answer + greedy/DP check
+
+
+STATE COMPRESSION
+-----------------
+If the problem has a huge apparent state space, ask:
+
+    What information about the past actually matters?
+
+Examples:
+    last K values
+    current remainder mod M
+    subset of <= 20 important objects
+    current position
+    current graph component
+    parity
+
+If two histories always have identical possible futures, they can often
+be represented by the same DP state.
+
+
+INVARIANTS
+----------
+When operations repeatedly change an object, ask what cannot change.
+
+Common invariants:
+    parity
+    sum modulo M
+    XOR
+    gcd
+    connected components
+    permutation parity
+    number of inversions modulo something
+
+If the target violates an invariant:
+    impossible.
+
+If an invariant is preserved:
+    it may reduce the state space.
+
+
+PARITY / XOR
+------------
+Odd/even behavior:
+    reduce everything mod 2 first.
+
+Repeated pair operations:
+    try XOR.
+
+If every element is paired except one:
+    XOR is a strong candidate.
+
+If an operation changes two values in the same way:
+    differences may be invariant.
+
+If an operation changes values by equal amounts:
+    differences / relative offsets may matter more than absolute values.
+
+
+NUMBER THEORY
+-------------
+"Need gcd repeatedly?"
+    -> Euclid / gcd structure
+
+"Need prime factors many times?"
+    -> SPF / sieve
+
+"Need count divisors?"
+    -> factorize first
+
+"Need nCr mod p?"
+    -> factorial + inverse factorial
+
+"Need a^b mod M?"
+    -> modular exponentiation
+
+"Need solve x = a mod m, x = b mod n?"
+    -> CRT
+
+"Need count numbers satisfying coprimality?"
+    -> Mobius / inclusion-exclusion may be relevant
+
+"Large integer factorization near 1e18?"
+    -> Miller-Rabin / Pollard Rho
+
+
+COMBINATORICS
+-------------
+"Choose K from N":
+    nCr
+
+"Arrange K of N":
+    nPk
+
+"Distribute identical objects":
+    stars and bars
+
+"Count arrangements with repeated objects":
+    multinomial / divide by factorials
+
+"Count onto functions":
+    inclusion-exclusion
+
+"Count subsets with a property":
+    complement / inclusion-exclusion / generating-function-style DP
+
+"Every tree on N labeled vertices":
+    Cayley: N^(N-2)
+
+"Count paths with independent step choices":
+    often binomial coefficients
+
+Before counting directly, ask:
+    Can I count the complement?
+    Can I fix one distinguished object?
+    Can I use symmetry?
+    Can I choose positions instead of objects?
+
+
+INCLUSION-EXCLUSION
+-------------------
+Use when:
+    - counting objects satisfying "none of these bad events"
+    - conditions overlap in complicated but structured ways
+
+For a small number K of conditions:
+    enumerate subsets of conditions.
+
+Remember:
+    sum singles
+    - sum pairs
+    + sum triples
+    - ...
+
+
+MODULAR ARITHMETIC
+------------------
+When working mod M:
+    reduce after multiplication/addition when overflow is possible.
+
+For prime P:
+    inverse(a) = a^(P-2) mod P, when a is not divisible by P.
+
+Be careful:
+    division modulo M is NOT ordinary integer division.
+
+If M is not prime:
+    don't automatically use Fermat's inverse.
+
+
+STRINGS
+-------
+"Find occurrences of a pattern":
+    KMP / Z
+
+"Many patterns":
+    Aho-Corasick
+
+"Palindrome / longest palindrome":
+    Manacher
+
+"Compare substrings quickly":
+    rolling hash
+
+"Lexicographic suffixes / LCP":
+    suffix array
+
+"Find smallest cyclic rotation":
+    minimum rotation
+
+When a string problem seems complicated:
+    ask whether prefixes/suffixes are the actual states.
+
+
+STRING TRANSFORMATIONS
+----------------------
+If comparing two strings:
+    try:
+        common prefix
+        common suffix
+        mismatch positions
+        frequency counts
+        sorted characters
+        edit-distance-style DP
+
+If an operation changes a contiguous substring:
+    compare prefix/suffix outside the operation.
+
+If the alphabet is tiny:
+    frequency vectors may replace strings.
+
+
+DATA STRUCTURE RECOGNITION
+--------------------------
+Point update + range sum:
+    Fenwick
+
+Point update + range associative query:
+    segment tree
+
+Range update + range query:
+    lazy segment tree
+
+Static range min/max:
+    sparse table / RMQ
+
+Need kth element / order statistic:
+    PBDS / persistent segment tree
+
+Need maximum/minimum in sliding window:
+    monotonic deque
+
+Need connectivity under edge additions:
+    DSU
+
+Need offline queries where a range expands/contracts:
+    Mo's algorithm
+
+
+MONOTONIC STACK / QUEUE
+-----------------------
+Use a monotonic stack for:
+    next greater/smaller element
+    previous greater/smaller
+    largest rectangle
+    nearest boundary satisfying an inequality
+
+Use a monotonic deque for:
+    sliding window max/min
+    DP where only a window of candidates matters
+
+
+OFFLINE PROCESSING
+------------------
+If queries do not need to be answered immediately:
+    sort queries / events.
+
+Ask:
+    Can I reorder operations to make the data structure easier?
+
+Common tools:
+    sorting + Fenwick
+    DSU processed by time
+    Mo's algorithm
+    sweep line
+
+
+SWEEP LINE
+----------
+If the problem involves:
+    points/events/interval endpoints along one coordinate
+
+Try:
+    sort events by coordinate
+    maintain active objects
+
+Typical active structures:
+    set
+    Fenwick
+    segment tree
+    ordered set
+
+Be extremely careful about tie-breaking at equal coordinates.
+
+
+RANGE / INTERVAL PROBLEMS
+-------------------------
+Intervals often become easier after sorting.
+
+Ask:
+    Do I care about start?
+    Do I care about end?
+    Do I care about overlap?
+    Do I need the number active at a point?
+    Do I need maximum compatible intervals?
+    Do I need minimum intervals to cover something?
+
+Maximum disjoint:
+    sort by end.
+
+Cover:
+    sort by start and extend as far as possible.
+
+Overlap counts:
+    event sweep / difference array.
+
+
+GEOMETRY
+--------
+First question:
+    Do I really need floating point?
+
+Prefer integer geometry whenever possible.
+
+Orientation:
+    cross(B-A, C-A)
+
+cross > 0:
+    C is left of directed A -> B
+
+cross < 0:
+    C is right
+
+cross = 0:
+    collinear
+
+Use orientation for:
+    line/segment intersection
+    convex hull
+    polygon orientation
+
+Then think:
+    convex hull
+    polygon area
+    point in polygon
+    closest pair / distances
+
+If comparing geometric quantities:
+    compare squared distances when possible.
+
+
+CONVEX HULL
+-----------
+If only extreme boundary points matter:
+    convex hull.
+
+Typical uses:
+    remove interior points
+    farthest pair
+    polygon boundary
+    geometric optimization
+
+Ask:
+    "Could every answer involving these points be determined only by the
+     outermost points?"
+
+
+FLOW
+----
+If the problem says:
+    choose paths
+    capacities
+    send units
+    maximum number of disjoint routes
+    minimum cut
+    assign under capacity constraints
+
+Try modeling:
+    source -> choices -> destinations -> sink
+
+For vertex capacities:
+    split v into vin -> vout.
+
+For edge capacities:
+    capacity goes directly on the edge.
+
+For "at most one":
+    capacity = 1.
+
+
+MATCHING
+--------
+Bipartite structure:
+    left side / right side
+    each object matched to at most one object
+
+Ask:
+    Is this really matching?
+
+If yes:
+    Hopcroft-Karp for large unweighted bipartite matching.
+
+If costs matter:
+    min-cost flow / assignment-style approach.
+
+
+MST
+---
+If you need to connect everything and minimize total edge cost:
+    MST.
+
+Kruskal:
+    sort edges by weight
+    add an edge if it joins different components.
+
+Useful mental question:
+    "Do I actually care about the path structure, or only whether everything
+     ends up connected cheaply?"
+
+If only connectivity + total cost:
+    MST is a strong candidate.
+
+
+SHORTEST PATH MODELING
+----------------------
+Before choosing Dijkstra/BFS/etc., identify:
+    vertex = state
+    edge = legal transition
+    edge weight = cost
+
+Sometimes the original objects are not graph vertices.
+
+Examples:
+    grid cell
+    (position, parity)
+    (node, number of special moves used)
+    string prefix
+    remainder mod M
+
+If the answer depends on an extra condition, add that condition to the state.
+
+
+DAG RECOGNITION
+---------------
+If dependencies form a directed acyclic graph:
+    topological sort.
+
+If every transition moves "forward" according to some ordering:
+    it may be a DAG even if the statement never says "DAG."
+
+DAG + optimization/counting:
+    topological order + DP.
+
+
+SCC
+---
+If directed edges can be followed both ways within a group:
+    SCC.
+
+After compressing SCCs:
+    the resulting graph is a DAG.
+
+This often turns a cyclic problem into DAG DP.
+
+
+BRIDGES / ARTICULATION
+----------------------
+Undirected graph:
+
+An edge whose removal increases components:
+    bridge
+
+A vertex whose removal increases components:
+    articulation point
+
+If the problem asks:
+    "Which road is critical?"
+    "Which city is critical?"
+    "How many ways can connectivity fail?"
+
+Think bridges / articulation points.
+
+
+PROBABILITY / EXPECTATION
+-------------------------
+First try linearity of expectation:
+
+    E[X + Y] = E[X] + E[Y]
+
+Even if X and Y are NOT independent.
+
+For indicator variables:
+    define Xi = 1 if event i happens
+    E[Xi] = P(event i)
+
+Then:
+    E[sum Xi] = sum P(event i)
+
+For repeated stochastic processes:
+    ask whether the state can be represented compactly and whether the
+    expected value satisfies a recurrence.
+
+
+GAME THEORY
+-----------
+Normal-play impartial game:
+    losing position often has Grundy number 0.
+
+For independent piles:
+    XOR the Grundy numbers.
+
+Classic special case:
+    Nim -> XOR of pile sizes.
+
+If a game has unusual moves:
+    compute small states and look for a Grundy pattern.
+
+
+CONSTRUCTION PROBLEMS
+---------------------
+If asked to construct ANY valid answer:
+    do not optimize unless required.
+
+Look for:
+    parity
+    sorting
+    repeated patterns
+    cyclic constructions
+    symmetry
+    greedy placement
+
+Try constructing the smallest valid examples first.
+
+Often:
+    "any valid answer" means there is a simple invariant or canonical form.
+
+
+IMPOSSIBILITY
+-------------
+Before trying to construct:
+    look for necessary conditions.
+
+Common:
+    parity
+    sum
+    gcd
+    degree constraints
+    connected components
+    pigeonhole principle
+    conservation laws
+    bounds
+
+If a condition is necessary, test it early.
+
+
+PIGEONHOLE / COUNTING
+---------------------
+If there are more objects than possible categories:
+    collision is guaranteed.
+
+Useful for:
+    duplicates
+    modular residues
+    birthdays / intervals
+    repeated states
+
+Ask:
+    "How many distinct states are actually possible?"
+
+
+COMPLEMENT
+----------
+If "count objects satisfying X" is hard:
+    count total - objects not satisfying X.
+
+Especially useful for:
+    "at least one"
+    "at least K"
+    "contains..."
+    "no two..."
+
+Sometimes the complement has much simpler structure.
+
+
+SYMMETRY
+--------
+If objects/positions are interchangeable:
+    fix one object or canonicalize.
+
+Ask:
+    Can rotations/reflections/permutations produce equivalent cases?
+
+Avoid counting symmetric configurations multiple times.
+
+
+GRAPH + DP
+----------
+Many problems are both graph and DP.
+
+If transitions never need to return to an earlier state:
+    DAG DP.
+
+If cycles exist:
+    SCC compression may produce a DAG.
+
+If the graph is a tree:
+    tree DP.
+
+If states include a small subset:
+    graph + bitmask DP.
+
+
+BRUTE FORCE AS A TOOL
+---------------------
+If you have a suspected observation:
+
+1. Write a slow brute-force solution for tiny N.
+2. Write your proposed fast solution.
+3. Generate random tiny cases.
+4. Compare answers.
+
+If they disagree:
+    find the smallest counterexample.
+
+The smallest counterexample often tells you exactly which assumption is wrong.
+
+
+WHEN STUCK FOR 5 MINUTES
+------------------------
+1. Re-read the exact output requirement.
+2. Re-check every constraint.
+3. Write a tiny example yourself.
+4. Solve that example manually.
+5. Ask what information determines the answer.
+6. Sort the data mentally.
+7. Draw a graph.
+8. Look for parity / modulo / invariant.
+9. Try the complement.
+10. Try binary search on the answer.
+11. Try a greedy ordering.
+12. Try DP state = "what has happened so far?"
+13. Try reversing the process.
+14. Try solving the problem backwards.
+15. Build brute force for small N.
+16. Look at the difference between two nearby cases.
+17. Ask whether the problem becomes easier if one value/object is fixed.
+
+
+BEFORE CODING
+-------------
+Read all problems first.
+
+For each:
+    - constraints
+    - obvious observations
+    - likely complexity
+    - required data structure
+    - edge cases
+    - whether implementation is routine
+
+Do not start coding just because you have an idea.
+
+Before submitting:
+    - N=1
+    - N=2
+    - all equal
+    - strictly increasing
+    - strictly decreasing
+    - duplicates
+    - maximum values
+    - minimum values
+    - answer = 0
+    - impossible case
+    - maximum answer
+    - multiple test cases
+    - overflow
+
+
+DEBUGGING MINDSET
+-----------------
+Wrong answer:
+    Re-check interpretation before re-checking syntax.
+
+Ask:
+    Did I solve the problem I thought I read?
+
+Then:
+    Did I prove the key observation?
+    Did I handle all cases?
+    Is my state definition correct?
+    Is my greedy choice actually safe?
+    Is my binary-search predicate monotone?
+    Did I reverse an inequality?
+    Did I use the correct inclusive/exclusive boundary?
+
+TLE:
+    Recalculate complexity.
+    Look for hidden O(N^2).
+    Look for unnecessary copies.
+    Look for repeated sorting.
+    Check constants.
+
+RE
+    A failed idea is useful if you can identify the exact assumption that
+    made it fail.
