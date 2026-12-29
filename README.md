@@ -1,29 +1,19 @@
 # Competitive Programming
 
-Solutions are organized by the main algorithmic idea used by the implementation.
-Platform links and problem metadata remain in each source file.
+Solutions are grouped by the main technique the code uses.
 
-## Problem library
+- [INDEX.md](INDEX.md): every problem with its link, rating, tags and status
+- [problems/](problems/): solved problems by topic
+- [unsolved/](unsolved/): unverified, incomplete and not-started problems
+- [library/](library/): my reusable code; `library/main.cpp` is the starter template
+- [KACTL/](KACTL/): self-contained reference library, kept as is
+- [utils/](utils/): scripts and the brute-force tester
+- [docs/migration-log.csv](docs/migration-log.csv): old and new path of every moved file
 
-- [Graph](problems/graph/): bipartite checking, connectivity, cycles, shortest paths, and grid BFS
-- [Strings](problems/strings/): substring counting, reconstruction, binary strings, and palindrome logic
-- [Dynamic programming](problems/dp/): sequence, binary-search, and optimization states
-- [Greedy](problems/greedy/): selection, sweep lines, prefix scans, array transformations, and matrix operations
-- [Math](problems/math/): arithmetic, geometry, formulas, modular arithmetic, and number theory
-- [Sorting](problems/sorting/): ordering and group-based solutions
-- [Data structures](problems/data_structures/): sets and binary search
-- [Bit manipulation](problems/bit_manipulation/): XOR and bitwise construction
-- [Constructive](problems/constructive/): direct sequence and array construction
-- [Combinatorics](problems/combinatorics/): counting and permutation/range constructions
-- [Implementation](problems/implementation/): simulation, counting, and small direct solutions
-- [Games](problems/games/): game strategies and game-specific number theory
-- [Queries](problems/queries/): query processing and dynamic sets
-- [Brute force](problems/brute_force/): bounded search and operation enumeration
+## Adding a problem
 
-## Review areas
-
-- [Review queue](problems/review/): incomplete, unsafe, or insufficiently validated solutions
-- [Legacy duplicates](problems/archives/legacy_duplicates/): duplicate implementations retained for comparison
-
-The source-platform folders are no longer the primary navigation path. The complete source-to-destination record is in [docs/file-movement-plan.md](docs/file-movement-plan.md).
-
+1. Name it `PLATFORM_ID_Name.cpp`, such as `CF_1692G_Name.cpp`, `ABC_468C_Name.cpp`, `CSES_1666_Name.cpp`, `CC_CODE_Name.cpp` or `KATTIS_Name.cpp`.
+2. Not accepted yet: put it in `unsolved/`, under its topic if that folder exists.
+3. Accepted: put it in `problems/<topic>/`, chosen by the technique your code uses.
+4. Add a row to `INDEX.md`, with any other techniques as tags.
+5. Create a subtopic folder only once about three files would share it.
